@@ -44,7 +44,8 @@ See `docs/adr/` for why each of these choices was made.
 
 - Key held server-side only; compared in constant time (hashed, `timingSafeEqual`); missing and
   wrong keys get the same 401.
-- Key redacted from all logs (`api-key`, `authorization`, `cookie`); checked by a test.
+- Key redacted from all logs (`api-key`, `authorization`, `cookie`); checked by a test. Request logs keep only the id, method, URL and status: no headers
+  or bodies.
 - Input validated at both the BFF and the vendor; unknown fields stripped; 10 KB body limit.
 - helmet security headers, CORS limited to the web origin, rate limit per client, no stack traces
   or framework headers in responses.

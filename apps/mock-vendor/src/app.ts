@@ -26,6 +26,19 @@ export const REDACTED_PATHS = [
   'req.headers.cookie',
 ];
 
+/**
+ * Log only what's needed to trace a request: no headers or bodies. The api-key and cookies are
+ * also redacted (REDACTED_PATHS) in case headers are ever logged.
+ */
+const LOG_SERIALIZERS = {
+  req: (req: { id: unknown; method: string; url: string }) => ({
+    id: req.id,
+    method: req.method,
+    url: req.url,
+  }),
+  res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
+};
+
 interface HttpError {
   status?: number;
   message?: string;
@@ -59,6 +72,7 @@ export const createApp = ({
   app.use(
     pinoHttp({
       logger,
+      serializers: LOG_SERIALIZERS,
       genReqId: (req) => req.headers[VENDOR_HEADERS.correlationId]?.toString() ?? randomUUID(),
     }),
   );

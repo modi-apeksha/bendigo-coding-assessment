@@ -1,7 +1,7 @@
 import { pino } from 'pino';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
-import { createApp } from './app.js';
+import { createApp, REDACTED_PATHS } from './app.js';
 import { loadConfig } from './config.js';
 
 const API_KEY = 'test-api-key-0123456789';
@@ -179,6 +179,23 @@ describe('mock vendor: malformed requests', () => {
     const res = await request(app).get('/v1/unknown').set('api-key', API_KEY);
     expect(res.status).toBe(404);
     expect(res.body.error.code).toBe('NOT_FOUND');
+  });
+});
+
+describe('mock vendor: logging', () => {
+  it('never writes the api-key, headers or body to the logs', async () => {
+    const lines: string[] = [];
+    const logger = pino({ redact: REDACTED_PATHS }, { write: (line: string) => lines.push(line) });
+    const config = loadConfig({ VENDOR_API_KEY: API_KEY, FAILURE_RATE: '0', LATENCY_MAX_MS: '0' });
+    const app = createApp({ config, logger, generateId: () => QUOTE_ID });
+
+    await postQuote(app);
+
+    const output = lines.join('');
+    expect(output).toContain('request completed');
+    expect(output).not.toContain(API_KEY);
+    expect(output).not.toContain('"headers"');
+    expect(output).not.toContain('350000');
   });
 });
 

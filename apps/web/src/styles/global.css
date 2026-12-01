@@ -51,6 +51,13 @@ select {
   border: 0;
 }
 
+/* Smooth scroll to a new quote on small screens, unless the user has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

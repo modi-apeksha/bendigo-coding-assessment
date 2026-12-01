@@ -7,6 +7,7 @@ export class QuotePage {
   readonly term: Locator;
   readonly riskBand: Locator;
   readonly generateButton: Locator;
+  readonly placeholder: Locator;
   readonly result: Locator;
   readonly totalCommission: Locator;
   readonly commissionRate: Locator;
@@ -20,6 +21,7 @@ export class QuotePage {
     this.term = page.getByTestId('loan-term-input');
     this.riskBand = page.getByTestId('risk-band-select');
     this.generateButton = page.getByTestId('generate-quote-button');
+    this.placeholder = page.getByTestId('quote-placeholder');
     this.result = page.getByTestId('quote-result');
     this.totalCommission = page.getByTestId('quote-total-commission');
     this.commissionRate = page.getByTestId('quote-commission-rate');

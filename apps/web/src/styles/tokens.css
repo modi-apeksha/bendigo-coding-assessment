@@ -73,7 +73,7 @@
   --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-focus);
 
   /* Layout */
-  --content-max-width: 40rem;
-  --header-max-width: 72rem;
+  --content-max-width: 40rem; /* one column: phones and narrow windows */
+  --content-max-width-wide: 64rem; /* two columns, from 56rem wide (see QuotePage.module.css) */
   --control-height: 3rem;
 }

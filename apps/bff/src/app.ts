@@ -28,6 +28,19 @@ export const REDACTED_PATHS = [
   'res.headers["set-cookie"]',
 ];
 
+/**
+ * Log only what's needed to trace a request: no headers or bodies. The api-key and cookies are
+ * also redacted (REDACTED_PATHS) in case headers are ever logged.
+ */
+const LOG_SERIALIZERS = {
+  req: (req: { id: unknown; method: string; url: string }) => ({
+    id: req.id,
+    method: req.method,
+    url: req.url,
+  }),
+  res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
+};
+
 const CORRELATION_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
 
 export const createApp = ({ config, logger, vendorClient }: AppDependencies): Express => {
@@ -49,6 +62,7 @@ export const createApp = ({ config, logger, vendorClient }: AppDependencies): Ex
   app.use(
     pinoHttp({
       logger: log,
+      serializers: LOG_SERIALIZERS,
       // Reuse a well-formed incoming correlation id, otherwise create one. Echo it back so
       // a staff member can quote it to support.
       genReqId: (req, res) => {

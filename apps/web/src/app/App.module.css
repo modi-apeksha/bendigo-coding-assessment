@@ -13,14 +13,14 @@
 .headerInner,
 .footerInner {
   width: 100%;
-  max-width: var(--header-max-width);
+  max-width: var(--content-max-width-wide);
   margin: 0 auto;
   padding-inline: var(--space-4);
 }
 
 .main {
   width: 100%;
-  max-width: var(--content-max-width);
+  max-width: var(--content-max-width-wide);
   margin: 0 auto;
   padding-inline: var(--space-4);
 }

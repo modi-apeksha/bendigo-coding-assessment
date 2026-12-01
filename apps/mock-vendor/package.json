@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Mock of the third-party Commission Quote API: api-key auth, contract validation, random and forced failures",
   "scripts": {
-    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts | pino-pretty --translateTime SYS:HH:MM:ss --ignore pid,hostname",
     "start": "node dist/server.js",
     "build": "tsup",
     "typecheck": "tsc -p tsconfig.json",

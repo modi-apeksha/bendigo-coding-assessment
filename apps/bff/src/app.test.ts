@@ -2,7 +2,7 @@ import { pino } from 'pino';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import type { VendorQuoteRequest } from '@cq/contract';
-import { createApp } from './app.js';
+import { createApp, REDACTED_PATHS } from './app.js';
 import {
   VendorError,
   type VendorCallContext,
@@ -158,5 +158,24 @@ describe('configuration', () => {
     expect(() => loadConfig({ ...baseEnv, VENDOR_BASE_URL: 'not a url' })).toThrow(
       /VENDOR_BASE_URL must be a valid URL/,
     );
+  });
+});
+
+describe('logging', () => {
+  it('never writes credentials, headers or loan values to the logs', async () => {
+    const lines: string[] = [];
+    const logger = pino({ redact: REDACTED_PATHS }, { write: (line: string) => lines.push(line) });
+    const config = loadConfig({ ...baseEnv, LOG_LEVEL: 'info' });
+    const vendorClient = { createQuote: vi.fn(() => Promise.resolve(quote)) };
+    const app = createApp({ config, vendorClient, logger });
+
+    await postQuote(app).set('cookie', 'session=secret-session').set('authorization', 'Bearer t');
+
+    const output = lines.join('');
+    expect(output).toContain('request completed');
+    expect(output).not.toContain('secret-session');
+    expect(output).not.toContain('Bearer');
+    expect(output).not.toContain('"headers"');
+    expect(output).not.toContain('350000');
   });
 });
