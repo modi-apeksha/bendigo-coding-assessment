@@ -1,0 +1,123 @@
+openapi: 3.1.0
+info:
+  title: Commission Quote API (third-party vendor)
+  version: 1.0.0
+  description: >
+    Agreed contract for the external vendor Commission Quote API. The real vendor is under
+    construction; this file is the source of truth for the mock vendor (which validates every
+    request and response against it) and for the generated TypeScript types used by the BFF.
+servers:
+  - url: http://localhost:4010
+    description: Local mock vendor
+security:
+  - ApiKeyAuth: []
+paths:
+  /v1/commission-quotes:
+    post:
+      operationId: createCommissionQuote
+      summary: Calculate a commission quote for a loan
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: false
+          description: Client-generated key so a retried request does not create a duplicate quote.
+          schema:
+            type: string
+            maxLength: 128
+        - in: header
+          name: x-correlation-id
+          required: false
+          description: Passed through for end-to-end tracing.
+          schema:
+            type: string
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommissionQuoteRequest'
+      responses:
+        '200':
+          description: Quote calculated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommissionQuoteResponse'
+        '400':
+          description: Request body does not match the contract
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid api-key header
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Vendor internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Vendor temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: api-key
+  schemas:
+    RiskBand:
+      type: string
+      enum: [LOW, MEDIUM, HIGH]
+    CommissionQuoteRequest:
+      type: object
+      additionalProperties: false
+      required: [loanAmount, loanTermInMonths, riskBand]
+      properties:
+        loanAmount:
+          type: number
+          exclusiveMinimum: 0
+          description: Loan amount in AUD.
+        loanTermInMonths:
+          type: integer
+          minimum: 1
+        riskBand:
+          $ref: '#/components/schemas/RiskBand'
+    CommissionQuoteResponse:
+      type: object
+      additionalProperties: false
+      required: [quoteId, commissionRate, totalCommission]
+      properties:
+        quoteId:
+          type: string
+          format: uuid
+        commissionRate:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Rate as a decimal fraction, e.g. 0.0075 = 0.75%.
+        totalCommission:
+          type: number
+          minimum: 0
+          description: Commission amount in AUD, rounded to cents.
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string

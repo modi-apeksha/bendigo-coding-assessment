@@ -1,0 +1,108 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+/* Phones and narrow windows: one column, the outcome below the form. */
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  color: var(--color-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* Short brand-red rule under the page title. */
+.heading::after {
+  content: '';
+  display: block;
+  width: var(--space-7);
+  height: var(--border-accent);
+  margin-top: var(--space-3);
+  background: var(--color-primary);
+}
+
+.lead {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.card {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.outcome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  scroll-margin-block: var(--space-4);
+}
+
+.outcome > [aria-live]:empty {
+  display: none;
+}
+
+/* Only useful beside the form; on a phone it would just push the page down. */
+.placeholder {
+  display: none;
+  padding: var(--space-6);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.placeholderTitle {
+  color: var(--color-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Wide screens: form on the left, outcome on the right, so the quote is always in view.
+   Media queries can't read CSS variables; 56rem fits two 40% columns comfortably. */
+@media (min-width: 56rem) {
+  .page {
+    max-width: none;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .outcome {
+    position: sticky;
+    top: var(--space-6);
+  }
+
+  .placeholder {
+    display: block;
+  }
+}
+
+@media (max-width: 30rem) {
+  .heading {
+    font-size: var(--font-size-display-sm);
+  }
+
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+}
