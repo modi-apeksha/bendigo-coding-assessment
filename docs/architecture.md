@@ -85,7 +85,7 @@ The main ones:
 | `packages/contract` | Shared zod schemas, and types generated from the OpenAPI file          |
 | `contracts/`        | Vendor OpenAPI contract, the source of truth                           |
 | `tests/`            | Functional tests: `api/` (HTTP), `e2e/` (browser), `helper/`           |
-| `docs/`             | Architecture, testing, ADRs                                            |
-| `.claude/`          | Rules, guides and the `/add-field` command for AI-assisted changes     |
+| `docs/`             | Architecture, testing, ADRs, and how-to guides in `guides/`            |
+| `.claude/`          | The `/add-field` command for Claude Code (rules are in `CLAUDE.md`)    |
 | `scripts/`          | `setup-env.mjs`: creates the local `.env` files before `npm run dev`   |
 | `docker/`           | nginx config for the Docker image: serves the web app, forwards `/api` |

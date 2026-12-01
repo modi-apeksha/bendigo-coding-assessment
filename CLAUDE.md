@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Guide for AI coding assistants (and people) working in this repo. Read this first; load the
-topic guides in `.claude/docs/` only when the task needs them.
+topic guides in `docs/guides/` only when the task needs them.
 
 ## What this is
 
@@ -51,8 +51,8 @@ and ids so tests are deterministic.
 
 ## Topic guides
 
-- `.claude/docs/mock-scenarios.md`: forcing vendor outcomes for tests and demos
-- `.claude/docs/adding-a-field.md`: changing the request end to end
-- `.claude/docs/error-handling.md`: how a failure travels from vendor to screen
+- `docs/guides/mock-scenarios.md`: forcing vendor outcomes for tests and demos
+- `docs/guides/adding-a-field.md`: changing the request end to end
+- `docs/guides/error-handling.md`: how a failure travels from vendor to screen
 
 Command: `/add-field` walks through adding a loan field across all layers.

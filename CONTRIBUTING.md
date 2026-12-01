@@ -1,5 +1,10 @@
 # Contributing
 
+## Guides
+
+How-to guides for common changes are in [`docs/guides/`](docs/guides): adding a field, error
+handling, and forcing vendor outcomes in tests.
+
 ## Workflow
 
 1. Branch from `main`: `feature/<short-name>` or `fix/<short-name>`.

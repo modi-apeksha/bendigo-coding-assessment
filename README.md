@@ -51,6 +51,10 @@ sequenceDiagram
 
 More detail, including security and configuration, in [`docs/architecture.md`](docs/architecture.md).
 
+## Demo
+
+### ▶️ [Watch the 1.5-minute demo](docs/demo.mp4)
+
 ## Quick start
 
 You need Node.js 22 or later (see `.nvmrc`) and npm 10 or later.
@@ -102,15 +106,15 @@ npm run test:report     # open the report: each API request and response, and fa
 These start their own copy of all three services, so there's nothing to run first, and
 `npm run dev` can stay open. The first run downloads Chromium for Playwright automatically.
 
-### Everything CI runs
+### All checks
 
 ```bash
 npm run verify          # format, lint, typecheck, unit tests with coverage, build
 ```
 
-There are 54 functional tests covering everything the brief asks for: the quote journey, invalid
+There are 57 functional tests covering everything the brief asks for: the quote journey, invalid
 input, api-key rules, vendor errors and timeouts, and recovery, plus keyboard and accessibility
-checks. The 109 unit tests cover logic a black-box test can't reach, like retry timing, rounding and
+checks. The 111 unit tests cover logic a black-box test can't reach, like retry timing, rounding and
 config errors. More detail in [`docs/testing.md`](docs/testing.md).
 
 ## Design decisions
@@ -166,8 +170,9 @@ tests and CodeQL on every pull request and push to `main`.
   things the generated code got wrong, like blank test videos and a form that lost the first click.
 - Claude only saw test keys I generated locally, never real secrets or customer data. `.env` files
   are git-ignored, and `CLAUDE.md` keeps the api-key out of the web code and the logs.
-- `CLAUDE.md`, the guides in [`.claude/`](.claude) and the `/add-field` command mean the next AI
-  session works within the same rules.
+- `CLAUDE.md` points AI sessions to the same guides people use, in
+  [`docs/guides/`](docs/guides), and the `/add-field` command walks through a common change, so the
+  next AI session works within the same rules.
 
 ## With more time
 
@@ -184,11 +189,24 @@ tests and CodeQL on every pull request and push to `main`.
   on unusual quotes for staff to review, with PII redaction, prompt-injection guards and evals before
   release.
 
-## Extra: run with Docker
+## Extras
 
-Not needed for the challenge; added to show how the app would be packaged. Needs Docker running.
+Not needed for the challenge; added to show how the app would be packaged and checked in a team.
+
+### Run with Docker
+
+Needs Docker running.
 
 ```bash
 echo "VENDOR_API_KEY=$(openssl rand -hex 32)" > .env
 docker compose up --build        # http://localhost:8080
 ```
+
+### CI pipeline
+
+GitHub Actions in [`.github/`](.github) runs on every pull request and push to `main`:
+
+- **CI:** `npm run verify`, a check that the generated vendor types match the OpenAPI file, then
+  the functional tests. The test report and failure screenshots are uploaded when a job fails.
+- **CodeQL:** security analysis of the code, also weekly.
+- **Dependabot:** pull requests to keep dependencies up to date.

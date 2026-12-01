@@ -1,11 +1,11 @@
 ---
 description: Add a field to the quote request across contract, BFF, mock vendor, web and tests
-argument-hint: <fieldName> <type and rules, e.g. "brokerCode: optional string, 6 uppercase letters">
+argument-hint: '<fieldName> <type and rules, e.g. "brokerCode: optional string, 6 uppercase letters">'
 ---
 
 Add this field to the quote request: $ARGUMENTS
 
-Follow `.claude/docs/adding-a-field.md` step by step. Before editing:
+Follow `docs/guides/adding-a-field.md` step by step. Before editing:
 
 1. Restate the field's name, type, rules, whether it's required, and whether the vendor needs it.
    Ask if anything is ambiguous rather than guessing business rules.

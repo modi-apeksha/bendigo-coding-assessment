@@ -14,7 +14,7 @@ export const VENDOR_HEADERS = {
   apiKey: 'api-key',
   idempotencyKey: 'Idempotency-Key',
   correlationId: 'x-correlation-id',
-  /** Non-production only: forces a mock vendor scenario. See .claude/docs/mock-scenarios.md. */
+  /** Non-production only: forces a mock vendor scenario. See docs/guides/mock-scenarios.md. */
   mockScenario: 'x-mock-scenario',
 } as const;
 

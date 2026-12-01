@@ -10,7 +10,7 @@ Two kinds of tests:
 
 They're deterministic: randomness, time and ids are injected, and functional tests force each
 vendor outcome with the `x-mock-scenario` header instead of waiting for a random failure
-(see [`.claude/docs/mock-scenarios.md`](../.claude/docs/mock-scenarios.md)).
+(see [`docs/guides/mock-scenarios.md`](guides/mock-scenarios.md)).
 
 ## Commands
 
