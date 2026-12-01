@@ -22,12 +22,38 @@ calculates the commission and returns a quote.
   validates every request and response against the OpenAPI contract. Random latency and failures
   are added for testing.
 
+## Request flow
+
+```mermaid
+sequenceDiagram
+    actor Staff as Staff member
+    participant Web as web (React)
+    participant BFF as bff (Express)
+    participant Vendor as mock-vendor
+
+    Staff->>Web: Enter loan details, select Generate Quote
+    Web->>Web: Validate with the shared zod schema
+    alt Invalid input
+        Web-->>Staff: Show a message on each field (nothing is sent)
+    end
+    Web->>BFF: POST /api/quotes (same origin, via the /api proxy)
+    BFF->>BFF: Rate limit, 10 KB body limit, validate again with the same schema
+    BFF->>Vendor: POST /v1/commission-quotes<br/>with api-key, Idempotency-Key, x-correlation-id
+    Note over BFF,Vendor: 2 s timeout per attempt, up to 2 retries on 5xx, 429 or timeout
+    Vendor->>Vendor: Check api-key (constant time), validate request against OpenAPI
+    Vendor->>Vendor: Random latency and failure, or a forced test scenario
+    Vendor->>Vendor: Calculate the commission in cents
+    Vendor-->>BFF: Quote (response validated against OpenAPI)
+    BFF->>BFF: Validate the response, map it to the BFF shape or an error code
+    BFF-->>Web: Quote, or an error code with a reference id
+    Web-->>Staff: Show the quote, or a plain message with Try again
+```
+
+More detail, including security and configuration, in [`docs/architecture.md`](docs/architecture.md).
+
 ## Quick start
 
-**No local setup:** on GitHub, choose **Code → Codespaces → Create codespace**, wait for the
-install to finish, then run `npm run dev`. The app opens in a new tab.
-
-**On your machine:** you need Node.js 22 or later (see `.nvmrc`) and npm 10 or later.
+You need Node.js 22 or later (see `.nvmrc`) and npm 10 or later.
 
 **1. Install dependencies**
 

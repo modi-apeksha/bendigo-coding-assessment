@@ -2,24 +2,29 @@
 
 ## Request flow
 
-```
-Browser                 web (Vite / nginx)        bff                                mock-vendor
-───────                 ──────────────────        ───                                ───────────
-fill form
-validate (zod)  ── invalid → field messages, nothing sent
-POST /api/quotes ─────▶ proxy /api ─────────────▶ rate limit, 10KB body limit
-                                                  validate (same zod schema)
-                                                  add api-key, Idempotency-Key,
-                                                  x-correlation-id
-                                                  POST /v1/commission-quotes ───────▶ check api-key (constant time)
-                                                    timeout 2s                        validate request (OpenAPI)
-                                                    retry ×2 on 5xx/429/timeout       random latency / failure
-                                                                                      or forced scenario
-                                                                                      calculate in cents
-                                                  ◀─────────────────────────────────  validate response (OpenAPI)
-                                                  validate response (zod)
-                                                  map to BFF shape / error code
-show quote or error ◀─────────────────────────────
+```mermaid
+sequenceDiagram
+    actor Staff as Staff member
+    participant Web as web (React)
+    participant BFF as bff (Express)
+    participant Vendor as mock-vendor
+
+    Staff->>Web: Enter loan details, select Generate Quote
+    Web->>Web: Validate with the shared zod schema
+    alt Invalid input
+        Web-->>Staff: Show a message on each field (nothing is sent)
+    end
+    Web->>BFF: POST /api/quotes (same origin, via the /api proxy)
+    BFF->>BFF: Rate limit, 10 KB body limit, validate again with the same schema
+    BFF->>Vendor: POST /v1/commission-quotes<br/>with api-key, Idempotency-Key, x-correlation-id
+    Note over BFF,Vendor: 2 s timeout per attempt, up to 2 retries on 5xx, 429 or timeout
+    Vendor->>Vendor: Check api-key (constant time), validate request against OpenAPI
+    Vendor->>Vendor: Random latency and failure, or a forced test scenario
+    Vendor->>Vendor: Calculate the commission in cents
+    Vendor-->>BFF: Quote (response validated against OpenAPI)
+    BFF->>BFF: Validate the response, map it to the BFF shape or an error code
+    BFF-->>Web: Quote, or an error code with a reference id
+    Web-->>Staff: Show the quote, or a plain message with Try again
 ```
 
 ## Packages
@@ -72,14 +77,15 @@ The main ones:
 
 ## Project layout
 
-```
-apps/web            React app (features/quote, shared components, design tokens)
-apps/bff            Backend-for-frontend (routes, vendor client, error mapping, config)
-apps/mock-vendor    Mock third-party API (auth, scenarios, commission domain)
-packages/contract   Shared zod schemas + types generated from the OpenAPI file
-contracts/          Vendor OpenAPI contract (source of truth)
-tests/              Functional tests: api/ (HTTP), e2e/ (browser), helper/
-docs/               Architecture, testing, ADRs
-.claude/            Rules, guides and the /add-field command for AI-assisted changes
-scripts/            setup-env.mjs: creates the local .env files before `npm run dev`
-```
+| Folder              | What's in it                                                           |
+| ------------------- | ---------------------------------------------------------------------- |
+| `apps/web`          | React app: the quote feature, shared components, design tokens         |
+| `apps/bff`          | Backend-for-frontend: routes, vendor client, error mapping, config     |
+| `apps/mock-vendor`  | Mock third-party API: api-key check, test scenarios, commission maths  |
+| `packages/contract` | Shared zod schemas, and types generated from the OpenAPI file          |
+| `contracts/`        | Vendor OpenAPI contract, the source of truth                           |
+| `tests/`            | Functional tests: `api/` (HTTP), `e2e/` (browser), `helper/`           |
+| `docs/`             | Architecture, testing, ADRs                                            |
+| `.claude/`          | Rules, guides and the `/add-field` command for AI-assisted changes     |
+| `scripts/`          | `setup-env.mjs`: creates the local `.env` files before `npm run dev`   |
+| `docker/`           | nginx config for the Docker image: serves the web app, forwards `/api` |

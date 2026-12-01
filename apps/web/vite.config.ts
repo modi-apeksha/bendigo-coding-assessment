@@ -8,8 +8,6 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    // GitHub Codespaces serves the forwarded port from *.app.github.dev.
-    allowedHosts: ['.app.github.dev'],
     // Same-origin in development: the browser calls /api and Vite forwards it to the BFF.
     proxy: { '/api': { target: BFF_URL, changeOrigin: true } },
   },
