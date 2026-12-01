@@ -1,0 +1,61 @@
+{
+  "name": "commission-quote-app",
+  "private": true,
+  "description": "Commission Quote web app, backend-for-frontend and mock vendor API",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "predev": "node scripts/setup-env.mjs",
+    "dev": "concurrently -n vendor,bff,web -c magenta,blue,green \"npm run dev -w @cq/mock-vendor\" \"npm run dev -w @cq/bff\" \"npm run dev -w @cq/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tests/tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "test:unit:report": "npm run test:report -w @cq/bff -w @cq/mock-vendor",
+    "pretest:functional": "playwright install chromium",
+    "test:functional": "playwright test",
+    "test:api": "playwright test --project=api",
+    "pretest:e2e": "playwright install chromium",
+    "test:e2e": "playwright test --project=e2e",
+    "test:report": "playwright show-report",
+    "test:ui": "playwright test --ui",
+    "generate": "npm run generate -w @cq/contract",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "@vitest/ui": "^5.1.2",
+    "concurrently": "^10.0.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,yml,yaml,css}": "prettier --write"
+  }
+}

@@ -1,0 +1,79 @@
+/*
+ * Design tokens. Components use these custom properties only: no hard-coded colours, spacing or
+ * font sizes. Swapping in a real design system means changing this file, not every component.
+ *
+ * Palette taken from bendigobank.com.au's stylesheet (Bootstrap theme): brand red #de313b for
+ * calls to action, maroon #870e40 / #58003a for brand surfaces, slate #323d42 for body text,
+ * beige #f6f5f3 page background, Muli/Mulish type.
+ */
+:root {
+  /* Brand */
+  --color-brand-red: #de313b;
+  --color-brand-maroon: #870e40;
+  --color-brand-maroon-dark: #58003a;
+  --color-brand-tint: #f6f2f5;
+
+  /* Colour */
+  --color-bg: #f6f5f3;
+  --color-surface: #ffffff;
+  --color-text: #323d42;
+  --color-heading: #2b2d32;
+  --color-text-muted: #5c6670;
+  --color-border: #dcdcdc;
+  --color-border-strong: #808184;
+  --color-primary: var(--color-brand-red);
+  /* Darker on hover (not Bendigo's lighter #e1464f) so white text stays above 4.5:1 contrast. */
+  --color-primary-hover: #c82c35;
+  --color-primary-active: #b2272f;
+  --color-primary-text: #ffffff;
+  --color-focus: var(--color-brand-red);
+  --color-error: #b20838;
+  --color-error-bg: #fdf1f3;
+  --color-error-border: #e89aab;
+  --color-success-bg: var(--color-brand-tint);
+  --color-success-border: var(--color-brand-maroon);
+  --color-accent: var(--color-brand-maroon);
+  --color-header-bg: var(--color-brand-maroon);
+  --color-header-text: #ffffff;
+  --color-header-stripe: var(--color-brand-red);
+  --color-footer-bg: var(--color-brand-maroon-dark);
+  --color-footer-text: #f6f2f5;
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Typography */
+  --font-family:
+    'Mulish Variable', Mulish, Muli, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+  --font-size-display: 2.25rem;
+  --font-size-display-sm: 1.75rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 800;
+  --line-height: 1.5;
+  --letter-spacing-caps: 0.06em;
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --border-accent: 4px;
+  --shadow-card: 0 1px 2px rgb(43 45 50 / 6%), 0 4px 16px rgb(43 45 50 / 8%);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-focus);
+
+  /* Layout */
+  --content-max-width: 40rem;
+  --header-max-width: 72rem;
+  --control-height: 3rem;
+}

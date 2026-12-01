@@ -1,0 +1,24 @@
+{
+  "name": "@cq/contract",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared request/response schemas for the BFF API and generated types for the vendor API",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript ../../contracts/vendor-commission-quote.openapi.yaml -o src/generated/vendor-api.ts && prettier --write src/generated/vendor-api.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "openapi-typescript": "^7.13.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

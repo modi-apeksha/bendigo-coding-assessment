@@ -1,0 +1,17 @@
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-error-border);
+  border-left-width: var(--border-accent);
+  border-left-color: var(--color-error);
+  border-radius: var(--radius-sm);
+  background: var(--color-error-bg);
+}
+
+.title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-error);
+}

@@ -1,0 +1,19 @@
+# Employer brief - do not publish
+Take Home Coding Challenge.pdf
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+coverage/
+reports/
+playwright-report/
+test-results/
+.DS_Store
+*.log
+
+# Personal planning / interview prep notes
+docs/PLAN.md

@@ -1,0 +1,16 @@
+{
+  // Opens the repo in GitHub Codespaces with everything installed. Then run `npm run dev`.
+  "name": "Commission Quote App",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "forwardPorts": [5173, 4000, 4010],
+  "portsAttributes": {
+    "5173": { "label": "web", "onAutoForward": "openBrowser" },
+    "4000": { "label": "bff", "onAutoForward": "silent" },
+    "4010": { "label": "mock-vendor", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"] }
+  }
+}
