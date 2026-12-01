@@ -43,14 +43,15 @@ const submit = (user: ReturnType<typeof userEvent.setup>) =>
  * (server-side field errors) and keep one fast check per screen state.
  */
 describe('QuotePage', () => {
-  it('does not show errors while the user is still filling in the form', async () => {
-    // Errors appearing on blur pushed the button down mid-click and swallowed the submit.
+  it('shows a field error when the user leaves the field, before submitting', async () => {
     const user = renderPage();
-    await user.type(screen.getByLabelText('Loan amount'), 'abc');
+    const amount = screen.getByLabelText('Loan amount');
+    await user.type(amount, '900');
+    expect(screen.queryByText('Loan amount must be at least $1,000')).not.toBeInTheDocument();
     await user.tab();
-    expect(screen.queryByText('Enter the loan amount as a number')).not.toBeInTheDocument();
+    expect(await screen.findByText('Loan amount must be at least $1,000')).toBeInTheDocument();
+    expect(amount).toHaveAttribute('aria-invalid', 'true');
   });
-
   it('shows a loading state, then the quote', async () => {
     let sentBody: unknown;
     server.use(

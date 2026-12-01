@@ -55,11 +55,10 @@ export const Field = ({ id, label, hint, error, prefix, children }: FieldProps):
       ) : (
         control
       )}
-      {error && (
-        <span id={errorId} className={styles.error}>
-          {error}
-        </span>
-      )}
+      {/* Always rendered so the error line's space is reserved and the layout never shifts. */}
+      <span id={`${id}-error`} className={styles.error}>
+        {error}
+      </span>
     </div>
   );
 };

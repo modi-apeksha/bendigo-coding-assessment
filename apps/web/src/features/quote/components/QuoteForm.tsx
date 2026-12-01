@@ -29,9 +29,9 @@ export const QuoteForm = ({
     formState: { errors },
   } = useForm<QuoteRequest>({
     resolver: zodResolver(quoteRequestSchema),
-    // Validate on submit, then re-check each field as it's corrected. Validating on blur made the
-    // error text push the button down mid-click, so the first "Generate Quote" click was lost.
-    mode: 'onSubmit',
+    // Check a field when the user leaves it, then re-check as they correct it. Field reserves the
+    // error line, so a message appearing on blur doesn't push the button down mid-click.
+    mode: 'onTouched',
     reValidateMode: 'onChange',
   });
 
